@@ -79,3 +79,22 @@ filters:
 demo:
   enabled:    false
   n_mols:     200        # molecules to sample per target in demo mode
+
+# ── Mechanistic contextualization (Notebook 08) ──────────────────────────────
+# Post hoc mapping of a priori structural determinants to MIEs / AOPs.
+# Do NOT change these after looking at the results: they are pre-specified.
+mechanistic:
+  input_csv:  null          # null -> <results_root>/mechanistic/test_predictions_all_targets.csv
+  # Endpoint-specific Youden thresholds, derived from pooled out-of-fold predictions
+  # of the training pool (see Notebook 06). Predicted active = probability >= threshold.
+  youden_thresholds:
+    AR:       0.7712
+    CYP19A1:  0.7967
+    ESR1:     0.8508
+    ESR2:     0.8388
+    HSD11B1:  0.7857
+    PPARG:    0.6375
+  min_carriers:         10      # fewer carriers -> "not sufficiently characterized"
+  alpha:                0.05    # applied to Benjamini-Hochberg q values
+  n_permutations:       10000   # random ECFP4 bit sets for the null distribution
+  prevalence_tolerance: 0.05    # random bit prevalence within +/- this of the determinant
